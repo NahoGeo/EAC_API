@@ -5,7 +5,7 @@ const userCtrl = {}
 
 userCtrl.getUsers = async (req, res) => {
     let response = {
-        message: 'Lista de usuarios generada',
+        message: 'Usuarios obtenidos',
         error: false,
         data: {},
         status: 200

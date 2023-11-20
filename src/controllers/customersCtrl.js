@@ -1,25 +1,44 @@
 const Customer = require('../models/Customer');
 const HttpCodes = require('../sevices/HttpCodes');
-
 const customersCtrl = {}
 
 customersCtrl.getCustomers = async (req, res) => {
-    try {
-        let customers = await Customer.find()//.populate('role')
-        res.json(customers).status(200);
-    } catch (err) {
-        res.json({ 'Error del servidor': err }).status(500)
+
+    let response = {
+        message: 'Clientes individuales obtenidos',
+        error: false,
+        data: {},
+        status: HttpCodes.OK
     }
+    try {
+        response.data = await Customer.find()
+        
+    } catch (err) {
+        response.error = true
+        response.data = err
+        response.message = 'Error al obtener de BD'
+    }
+    res.json(response).status(response.status);
 }
 
 customersCtrl.getCustomer = async (req, res) => {
     let { id } = req.params
-    try {
-        let customer = await Customer.findById(id)
-        res.json(customer).status(200);
-    } catch (err) {
-        res.json({ 'Error del servidor': err }).status(500)
+
+    let response = {
+        message: 'Cliente individual obtenido',
+        error: false,
+        data: {},
+        status: HttpCodes.OK
     }
+    try {
+        response.data = await Customer.findById(id)
+        
+    } catch (err) {
+        response.error = true
+        response.data = err
+        response.message = 'Error al obtener de BD'
+    }
+    res.json(response).status(response.status);
 
 }
 

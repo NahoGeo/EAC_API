@@ -6,7 +6,6 @@ let HOST = {
     ngrok: `https://${process.env.NGROK_HOST}`
 }
 const fs = require('fs')
-
 const carouselCtrl = {}
 
 carouselCtrl.getCarousels = async (req, res) => {

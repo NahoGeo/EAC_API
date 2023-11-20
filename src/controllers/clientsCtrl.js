@@ -1,21 +1,44 @@
+const Client = require("../models/Client")
+const HttpCodes = require('../sevices/HttpCodes');
 const clientsCtrl = {}
 
-clientsCtrl.getClients = (req, res) => {
-    res.json([{ "title": "clients" }]);
+clientsCtrl.getClients = async (req, res) => {
+
+    let response = {
+        message: 'Clientes empresariales obtenidos',
+        error: false,
+        data: {},
+        status: HttpCodes.OK
+    }
+    try {
+        response.data = await Client.find()
+        
+    } catch (err) {
+        response.error = true
+        response.data = err
+        response.message = 'Error al obtener de BD'
+    }
+    res.json(response).status(response.status);
 }
 
-clientsCtrl.getClient = (req, res) => {
+clientsCtrl.getClient = async (req, res) => {
     const { id } = req.params
-    res.json(
-        [
-            {
-                "id": `${id}`,
-                "name": "client",
-                "lastname": "individual",
-                "email": "client@test.com"
-            }
-        ]
-    );
+
+    let response = {
+        message: 'Cliente empresarial obtenido',
+        error: false,
+        data: {},
+        status: HttpCodes.OK
+    }
+    try {
+        response.data = await Client.findById(id)
+        
+    } catch (err) {
+        response.error = true
+        response.data = err
+        response.message = 'Error al obtener de BD'
+    }
+    res.json(response).status(response.status);
 
 }
 

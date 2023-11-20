@@ -1,3 +1,10 @@
+const HttpCodes = require('../sevices/HttpCodes');
+let HOST = {
+    ip : `http://${process.env.IP}:${process.env.PORT}`,
+    localhost: `http://${process.env.HOST}:${process.env.PORT}`,
+    ngrok: `https://${process.env.NGROK_HOST}`
+}
+const fs = require('fs')
 const Product = require("../models/Product");
 
 const productsCtrl = {}
@@ -57,16 +64,10 @@ productsCtrl.getProduct = async (req, res) => {
 
 }
 
-productsCtrl.editProduct = (req, res) => {
-    const { id } = req.params
-    const { title, description, image } = req.body
-    res.json([req.body, { "status": "edited" }]);
-}
-
 productsCtrl.createProduct = async (req, res) => {
     const { imgUrl, title, description } = req.body
     let { filename } = req.file;
-    imgUrl = `http://localhost:3000/${filename}`
+    imgUrl = `${HOST.ip}/${filename}`
     let response = {
         message: 'Producto guardado',
         error: false,
@@ -88,6 +89,12 @@ productsCtrl.createProduct = async (req, res) => {
         res.status(response.status).json(response)
     }
     res.json([req.body, { "status": "added" }]);
+}
+
+productsCtrl.editProduct = (req, res) => {
+    const { id } = req.params
+    const { title, description, image } = req.body
+    res.json([req.body, { "status": "edited" }]);
 }
 
 productsCtrl.deleteProduct = (req, res) => {
