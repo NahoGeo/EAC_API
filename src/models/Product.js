@@ -1,0 +1,20 @@
+const { Schema, model } = require('mongoose')
+
+const ProductsSchema = new Schema({
+    imgUrl: {
+        type: String,
+        required: true
+    },
+    title: {
+        type: String,
+        required: true
+    },
+    description: {
+        type: String,
+        required: true
+    }
+},{
+    timestamps: true
+})
+
+module.exports = model('Product', ProductsSchema)
