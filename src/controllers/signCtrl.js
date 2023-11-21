@@ -107,15 +107,14 @@ signCtrl.signUpUser = async (req, res) => {
             result.password = await result.encryptPassword(password);
             response.data = await result.save();
         }
-        res.status(response.status).json(response);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signInCustomer = async (req, res) => {
