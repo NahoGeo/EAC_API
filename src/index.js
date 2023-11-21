@@ -11,7 +11,7 @@ app.set('port', process.env.PORT || 3000);
 app.use(express.static('./multimedia/carousel'));
 app.use(express.static('./eac'));
 
-const allowedOrigins = ['http://localhost:4200', 'http://192.168.1.5:4200', 'https://leech-massive-correctly.ngrok-free.app'];
+const allowedOrigins = ['http://localhost:4200', 'http://192.168.1.19:4200', 'https://leech-massive-correctly.ngrok-free.app'];
 
 const corsOptions = {
   origin: function (origin, callback) {
