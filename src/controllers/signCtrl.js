@@ -126,7 +126,7 @@ signCtrl.signInCustomer = async (req, res) => {
         status: HttpCodes.OK
     };
     try {
-        let result = await Customer.findOne({ email });
+        let result = await Customer.findOne({ email }, { 'password': 1 })
 
         if (!result) {
             response.message = 'El correo no existe';
@@ -139,7 +139,8 @@ signCtrl.signInCustomer = async (req, res) => {
                 response.error = true;
                 response.status = HttpCodes.BadRequest;
             } else {
-                response.data = result;
+                let result2 = await Customer.findById(result._id, { 'password': 0 })
+                response.data = result2;
             }
         };
         res.json(response).status(response.status);
@@ -162,7 +163,7 @@ signCtrl.signInClient = async (req, res) => {
         status: HttpCodes.OK
     };
     try {
-        let result = await Client.findOne({ email });
+        let result = await Client.findOne({ email }, { 'password': 1 });
 
         if (!result) {
             response.message = 'El correo no existe';
@@ -175,7 +176,8 @@ signCtrl.signInClient = async (req, res) => {
                 response.error = true;
                 response.status = HttpCodes.BadRequest;
             } else {
-                response.data = result;
+                let result2 = await Client.findById(result._id, { 'password': 0 })
+                response.data = result2;
             }
         };
         res.json(response).status(response.status);
@@ -198,7 +200,7 @@ signCtrl.signInUser = async (req, res) => {
         status: HttpCodes.OK
     };
     try {
-        let result = await User.findOne({ email });
+        let result = await User.findOne({ email }, { 'password': 1 })
 
         if (!result) {
             response.message = 'El correo no existe';
@@ -211,7 +213,8 @@ signCtrl.signInUser = async (req, res) => {
                 response.error = true;
                 response.status = HttpCodes.BadRequest;
             } else {
-                response.data = result;
+                let result2 = await User.findById(result._id, { 'password': 0 }).populate('role');
+                response.data = result2;
             }
         };
         res.json(response).status(response.status);
