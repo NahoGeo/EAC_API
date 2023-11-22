@@ -13,22 +13,33 @@ userCtrl.getUsers = async (req, res) => {
     try {
         let customers = await User.find().populate('role')
         response.data = customers
-        res.json(response).status(response.status);
     } catch (err) {
         response.message = 'Error del servidor'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
-        res.json(response).status(response.status)
     }
+    res.json(response).status(response.status)
 }
 
-userCtrl.getUser = (req, res) => {
+userCtrl.getUser = async (req, res) => {
+    let { id } = req.params
+    let response = {
+        message: 'Usuario obtenido',
+        error: false,
+        data: {},
+        status: 200
+    };
     try {
-        res.json({user: `user gotten: ${req.params.id}`})
+        let customers = await User.findById(id).populate('role')
+        response.data = customers
     } catch (err) {
-        console.log(err)
+        response.message = 'Error del servidor'
+        response.error = true
+        response.data = err
+        response.status = HttpCodes.ServerError
     }
+    res.json(response).status(response.status)
 }
 
 userCtrl.editUser = (req, res) => {
