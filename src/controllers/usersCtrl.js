@@ -4,6 +4,8 @@ const HttpCodes = require('../sevices/HttpCodes');
 const userCtrl = {}
 
 userCtrl.getUsers = async (req, res) => {
+    let { limit, skip } = req.query
+    skip = Number(skip)
     let response = {
         message: 'Usuarios obtenidos',
         error: false,
@@ -11,8 +13,10 @@ userCtrl.getUsers = async (req, res) => {
         status: 200
     };
     try {
-        let customers = await User.find().populate('role')
+        let length = (await User.find()).length
+        let customers = await User.find({}, { 'password': 0 }).populate('role').limit(limit).skip(skip)
         response.data = customers
+        response.length = length
     } catch (err) {
         response.message = 'Error del servidor'
         response.error = true
@@ -31,7 +35,7 @@ userCtrl.getUser = async (req, res) => {
         status: 200
     };
     try {
-        let customers = await User.findById(id).populate('role')
+        let customers = await User.findById(id, { 'password': 0 }).populate('role')
         response.data = customers
     } catch (err) {
         response.message = 'Error del servidor'
@@ -44,7 +48,7 @@ userCtrl.getUser = async (req, res) => {
 
 userCtrl.editUser = (req, res) => {
     try {
-        res.json({user: `user edited: ${req.params.id}`})
+        res.json({ user: `user edited: ${req.params.id}` })
     } catch (err) {
         console.log(err)
     }
@@ -52,9 +56,9 @@ userCtrl.editUser = (req, res) => {
 
 userCtrl.deleteUser = (req, res) => {
     try {
-        res.json({users: `user deleted: ${req.params.id}`})
+        res.json({ users: `user deleted: ${req.params.id}` })
     } catch (err) {
-        console.log(err) 
+        console.log(err)
     }
 }
 

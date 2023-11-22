@@ -3,7 +3,8 @@ const HttpCodes = require('../sevices/HttpCodes');
 const customersCtrl = {}
 
 customersCtrl.getCustomers = async (req, res) => {
-
+    let { limit, skip } = req.query
+    skip = Number(skip)
     let response = {
         message: 'Clientes individuales obtenidos',
         error: false,
@@ -11,8 +12,10 @@ customersCtrl.getCustomers = async (req, res) => {
         status: HttpCodes.OK
     }
     try {
-        response.data = await Customer.find()
-        
+        let length = (await Customer.find()).length
+        response.data = await Customer.find({},{ 'password': 0 }).limit(limit).skip(skip)
+        response.length = length
+
     } catch (err) {
         response.error = true
         response.data = err
@@ -31,8 +34,8 @@ customersCtrl.getCustomer = async (req, res) => {
         status: HttpCodes.OK
     }
     try {
-        response.data = await Customer.findById(id)
-        
+        response.data = await Customer.findById(id, { 'password': 0 })
+
     } catch (err) {
         response.error = true
         response.data = err
