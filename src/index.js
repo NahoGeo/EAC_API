@@ -6,10 +6,10 @@ require('./sevices/db-connection');
 const app = express();
 
 // settings
-app.set('ip', process.env.IP || 'localhost');
-app.set('port', process.env.PORT || 3000);
 app.use(express.static('./multimedia/carousel'));
 app.use(express.static('./eac'));
+app.set('ip', process.env.IP);
+app.set('port', process.env.PORT || 3000);
 
 const allowedOrigins = ['http://localhost:4200', 'http://192.168.1.19:4200', 'https://leech-massive-correctly.ngrok-free.app'];
 
