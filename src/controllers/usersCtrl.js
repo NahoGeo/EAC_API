@@ -4,7 +4,7 @@ const HttpCodes = require('../sevices/HttpCodes');
 const userCtrl = {}
 
 userCtrl.getUsers = async (req, res) => {
-    let { limit, skip } = req.query
+    let { limit, skip, filter } = req.query
     skip = Number(skip)
     let response = {
         message: 'Usuarios obtenidos',
@@ -12,10 +12,20 @@ userCtrl.getUsers = async (req, res) => {
         data: {},
         status: 200
     };
+
+    filterList = [
+        {name: filter},
+        {lastname: filter},
+        {email: filter}
+    ]
+
     try {
         let length = (await User.find()).length
-        let customers = await User.find({}, { 'password': 0 }).populate('role').limit(limit).skip(skip)
-        response.data = customers
+        let users = []
+
+        console.log(users)
+        filter ? users = await User.find({ $or: filterList }, { 'password': 0 }).populate('role').limit(limit).skip(skip) : users = await User.find({}, { 'password': 0 }).populate('role').limit(limit).skip(skip)
+        response.data = users
         response.length = length
     } catch (err) {
         response.message = 'Error del servidor'

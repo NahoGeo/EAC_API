@@ -7,11 +7,19 @@ const app = express();
 
 // settings
 app.use(express.static('./multimedia/carousel'));
+app.use(express.static('./multimedia/products'));
 app.use(express.static('./eac'));
 app.set('ip', process.env.IP);
 app.set('port', process.env.PORT || 3000);
 
-const allowedOrigins = ['http://localhost:4200', 'http://192.168.1.19:4200', 'https://leech-massive-correctly.ngrok-free.app'];
+const allowedOrigins = [
+  'http://localhost:4200',
+  'http://192.168.1.19:4200',
+  'http://192.168.1.5:4200',
+  'https://leech-massive-correctly.ngrok-free.app',
+  'http://nahogeo.ddns.net',
+  'https://nahogeo.ddns.net'
+];
 
 const corsOptions = {
   origin: function (origin, callback) {
@@ -48,7 +56,7 @@ app.use('/api/quotations', quotations);
 app.use('/api/users', users);
 app.use('/api/sign', sign);
 
-// starting server
+// starting server // agregar despues del puerto -> , app.get('ip')
 app.listen(app.get('port'), app.get('ip'), () => {
-    console.log(`server on http://${app.get('ip')}:${app.get('port')}`);
+  console.log(`server on ${app.get('ip')}:${app.get('port')}`);
 });

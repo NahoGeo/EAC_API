@@ -55,7 +55,6 @@ carouselCtrl.getCarousel = async (req, res) => {
 
 carouselCtrl.createCarousel = async (req, res) => {
     let { filename } = req.file;
-    console.log(req.file)
     let { imgUrl, imgName, title, description } = req.body
     imgUrl = `${HOST.ip}/${filename}`
     imgName = filename
@@ -70,7 +69,6 @@ carouselCtrl.createCarousel = async (req, res) => {
     try {
         let result = new Carousel({ imgUrl, imgName, title, description })
         response.data = await result.save()
-        res.status(response.status).json(response)
 
     } catch (err) {
         console.log(err)
@@ -78,8 +76,8 @@ carouselCtrl.createCarousel = async (req, res) => {
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response)
     }
+    res.status(response.status).json(response)
 }
 
 carouselCtrl.editCarousel = async (req, res) => {
