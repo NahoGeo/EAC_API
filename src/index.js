@@ -47,6 +47,7 @@ let products = require('./routes/productsRoutes');
 let quotations = require('./routes/quotationsRoutes');
 let users = require('./routes/usersRoutes');
 let sign = require('./routes/signRoutes');
+let webConfig = require('./routes/webConfigRoutes')
 
 app.use('/api/carousel', carousel);
 app.use('/api/clients', clients);
@@ -55,6 +56,7 @@ app.use('/api/products', products);
 app.use('/api/quotations', quotations);
 app.use('/api/users', users);
 app.use('/api/sign', sign);
+app.use('/api/config', webConfig);
 
 // starting server // agregar despues del puerto -> , app.get('ip')
 app.listen(app.get('port'), app.get('ip'), () => {
