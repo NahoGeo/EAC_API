@@ -18,14 +18,20 @@ webConfigCtrl.getTopProdStatus = async (req, res) => {
     try {
         let webConfigs = await WebConfig.find()
         if (webConfigs === null || webConfigs === undefined || webConfigs.length === 0) {
-            let userExist = await User.findById(userId)
-            if (userExist._id) {
-                let result =  new WebConfig({'showTopProducts': false})
-                response.data = await result.save()
-            } else {
-                response.message = 'Unauthorized User'
+            if(userId){
+                let userExist = await User.findById(userId)
+                if (userExist._id) {
+                    let result =  new WebConfig({'showTopProducts': false})
+                    response.data = await result.save()
+                } else {
+                    response.message = 'Unauthorized User'
+                    response.error = true
+                    response.status = HttpCodes.Unauthorized
+                }
+            }else{
+                response.message = 'There is not a previous configuration'
                 response.error = true
-                response.status = HttpCodes.Unauthorized
+                response.status = HttpCodes.NotFound
             }
         }else{
             response.data = webConfigs[0]
