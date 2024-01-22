@@ -19,7 +19,7 @@ const CustomerSchema = new Schema({
         type: String,
         required: true
     },
-    phoneNumber: String
+    phoneNumber: Number
 },{
     timestamps: true
 })
