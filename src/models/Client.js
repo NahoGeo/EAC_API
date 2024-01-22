@@ -4,11 +4,11 @@ const bcrypt = require('bcryptjs')
 const ClientSchema = new Schema({
     companyName: {
         type: String,
-        require: true
+        required: true
     },
     companyEmail: {
         type: String,
-        require: true
+        required: true
     },
     name: {
         type: String,
@@ -27,7 +27,7 @@ const ClientSchema = new Schema({
         type: String,
         required: true
     },
-    phoneNumber: String
+    phoneNumber: Number
 },{
     timestamps: true
 })
