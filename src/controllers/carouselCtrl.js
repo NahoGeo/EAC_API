@@ -1,7 +1,7 @@
 const Carousel = require("../models/Carousel")
 const HttpCodes = require('../sevices/HttpCodes');
 let HOST = {
-    ip : `http://${process.env.IP}:${process.env.PORT}`,
+    ip: `http://${process.env.IP}:${process.env.PORT}`,
     localhost: `http://${process.env.HOST}:${process.env.PORT}`,
     ngrok: `https://${process.env.NGROK_HOST}`
 }
@@ -19,22 +19,22 @@ carouselCtrl.getCarousels = async (req, res) => {
 
     try {
         response.data = await Carousel.find()
-        res.status(response.status).json(response)
     } catch (err) {
         console.log(err)
         response.message = 'Error al obtener de BD'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response)
     }
+
+    res.status(response.status).json(response)
 }
 
 carouselCtrl.getCarousel = async (req, res) => {
     let { id } = req.params
 
     let response = {
-        message: 'Carousels obtenidos',
+        message: 'Carousel obtenido',
         error: false,
         data: {},
         status: HttpCodes.OK
@@ -42,15 +42,20 @@ carouselCtrl.getCarousel = async (req, res) => {
 
     try {
         response.data = await Carousel.findById(id)
-        res.status(response.status).json(response)
+        if (!response.data) {
+            response.message = 'el objeto no existe'
+            response.error = true
+            response.status = HttpCodes.NotFound
+        }
     } catch (err) {
         console.log(err)
         response.message = 'Error al obtener de BD'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response)
     }
+
+    res.status(response.status).json(response)
 }
 
 carouselCtrl.createCarousel = async (req, res) => {
@@ -144,15 +149,15 @@ carouselCtrl.deleteCarousel = async (req, res) => {
     try {
         response.data = await Carousel.findByIdAndDelete(id)
         fs.unlinkSync(`./multimedia/carousel/${response.data.imgName}`)
-        res.status(response.status).json(response)
     } catch (err) {
         console.log(err)
         response.message = 'Error al eliminar de BD'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response)
     }
+
+    res.status(response.status).json(response)
 }
 
 module.exports = carouselCtrl
