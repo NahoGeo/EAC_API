@@ -16,13 +16,12 @@ signCtrl.getRoles = async (req, res) => {
     try {
         let result = await Role.find()
         response.data = result
-        res.status(response.status).json(response);
     } catch (err) {
         console.error(err);
         response.error = true
         response.status(HttpCodes.ServerError)
-        res.status(response.status).json(response);
     }
+    res.status(response.status).json(response);
 }
 
 signCtrl.signUpCustomer = async (req, res) => {
@@ -45,15 +44,14 @@ signCtrl.signUpCustomer = async (req, res) => {
             result.password = await result.encryptPassword(password);
             response.data = await result.save();
         }
-        res.status(response.status).json(response);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signUpClient = async (req, res) => {
@@ -76,15 +74,14 @@ signCtrl.signUpClient = async (req, res) => {
             result.password = await result.encryptPassword(password);
             response.data = await result.save();
         }
-        res.status(response.status).json(response);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signUpUser = async (req, res) => {
@@ -143,15 +140,14 @@ signCtrl.signInCustomer = async (req, res) => {
                 response.data = result2;
             }
         };
-        res.json(response).status(response.status);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signInClient = async (req, res) => {
@@ -180,15 +176,14 @@ signCtrl.signInClient = async (req, res) => {
                 response.data = result2;
             }
         };
-        res.json(response).status(response.status);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signInUser = async (req, res) => {
@@ -217,15 +212,14 @@ signCtrl.signInUser = async (req, res) => {
                 response.data = result2;
             }
         };
-        res.json(response).status(response.status);
     } catch (err) {
         console.error(err);
         response.message = 'Hubo un error en el servidor';
         response.error = true;
         response.data = err
         response.status = HttpCodes.ServerError
-        res.status(response.status).json(response);
     };
+    res.status(response.status).json(response);
 }
 
 signCtrl.signOut = async (req, res) => {
@@ -244,20 +238,20 @@ signCtrl.signOut = async (req, res) => {
             response.message = 'El correo ya existe';
             response.error = true;
             response.status = HttpCodes.BadRequest
-            res.json(response).status(response.status);
         } else {
             let result = new Customer({ name, lastname, email, password });
             result.password = await result.encryptPassword(password);
             await result.save();
             response.data = message;
-            res.status(response.status).json(response);
         }
     } catch (err) {
         console.error(err);
-        message = 'Hubo un error en el servidor';
-        error = err;
-        res.status(500).json(message, error);
+        response.message = 'Hubo un error en el servidor';
+        response.error = true;
+        response.data = err
+        response.status = HttpCodes.ServerError
     };
+    res.status(response.status).json(response);
 }
 
 

@@ -1,12 +1,14 @@
 const Carousel = require("../models/Carousel")
 const HttpCodes = require('../sevices/HttpCodes');
+const fs = require('fs')
+
+const carouselCtrl = {}
+
 let HOST = {
     ip: `http://${process.env.IP}:${process.env.PORT}`,
     localhost: `http://${process.env.HOST}:${process.env.PORT}`,
     ngrok: `https://${process.env.NGROK_HOST}`
 }
-const fs = require('fs')
-const carouselCtrl = {}
 
 carouselCtrl.getCarousels = async (req, res) => {
 
@@ -43,7 +45,7 @@ carouselCtrl.getCarousel = async (req, res) => {
     try {
         response.data = await Carousel.findById(id)
         if (!response.data) {
-            response.message = 'el objeto no existe'
+            response.message = 'El carousel no existe'
             response.error = true
             response.status = HttpCodes.NotFound
         }
@@ -68,7 +70,7 @@ carouselCtrl.createCarousel = async (req, res) => {
         message: 'Carousel guardado',
         error: false,
         data: {},
-        status: HttpCodes.OK
+        status: HttpCodes.Created
     }
 
     try {
@@ -101,7 +103,7 @@ carouselCtrl.editCarousel = async (req, res) => {
         console.log('data sent: ', response.data)
     } catch (err) {
         console.log(err)
-        response.message = 'Error al guardar en BD'
+        response.message = 'Error al editar en BD'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError
@@ -128,7 +130,7 @@ carouselCtrl.editCarouselImg = async (req, res) => {
         fs.unlinkSync(`./multimedia/carousel/${response.data.imgName}`)
     } catch (err) {
         console.log(err)
-        response.message = 'Error al guardar en BD'
+        response.message = 'Error al editar en BD'
         response.error = true
         response.data = err
         response.status = HttpCodes.ServerError

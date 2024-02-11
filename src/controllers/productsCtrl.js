@@ -1,11 +1,12 @@
 const HttpCodes = require('../sevices/HttpCodes');
+const fs = require('fs')
+const Product = require("../models/Product");
+
 let HOST = {
     ip: `http://${process.env.IP}:${process.env.PORT}`,
     localhost: `http://${process.env.HOST}:${process.env.PORT}`,
     ngrok: `https://${process.env.NGROK_HOST}`
 }
-const fs = require('fs')
-const Product = require("../models/Product");
 
 const productsCtrl = {}
 
