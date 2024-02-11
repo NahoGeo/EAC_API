@@ -16,6 +16,7 @@ const allowedOrigins = [
   'http://localhost:4200',
   'http://192.168.1.19:4200',
   'http://192.168.1.5:4200',
+  'http://192.168.1.5:3000',
   'https://leech-massive-correctly.ngrok-free.app',
   'http://nahogeo.ddns.net',
   'https://nahogeo.ddns.net'
