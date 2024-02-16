@@ -21,7 +21,8 @@ const UserSchema = new Schema({
     },
     role: {type: Schema.Types.ObjectId, ref: 'Role'}
 },{
-    timestamps: true
+    timestamps: true,
+    versionKey: false
 })
 
 UserSchema.methods.encryptPassword = async password => {

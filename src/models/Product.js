@@ -18,7 +18,8 @@ const ProductsSchema = new Schema({
         required: true
     }
 },{
-    timestamps: true
+    timestamps: true,
+    versionKey: false
 })
 
 module.exports = model('Product', ProductsSchema)

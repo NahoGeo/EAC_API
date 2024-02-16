@@ -29,7 +29,8 @@ const ClientSchema = new Schema({
     },
     phoneNumber: Number
 },{
-    timestamps: true
+    timestamps: true,
+    versionKey: false
 })
 
 ClientSchema.methods.encryptPassword = async password => {
