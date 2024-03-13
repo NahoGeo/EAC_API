@@ -1,9 +1,18 @@
 const { Schema, model } = require('mongoose')
 
 const WebConfigSchema = new Schema({
-    showTopProducts: Boolean
+    configName: {
+        unique: true,
+        type: String,
+        required: true
+    },
+    status: {
+        type: Boolean,
+        required: true
+    }
 }, {
-    timestamps: true
+    timestamps: true,
+    versionKey: false
 })
 
 module.exports = model('WebConfig', WebConfigSchema)

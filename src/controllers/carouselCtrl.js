@@ -1,4 +1,6 @@
-const Carousel = require("../models/Carousel")
+const Carousel = require("../models/Carousel");
+const Configs = require("../models/Configs");
+const User = require("../models/User");
 const HttpCodes = require('../sevices/HttpCodes');
 const fs = require('fs')
 
@@ -11,16 +13,44 @@ let HOST = {
 }
 
 carouselCtrl.getCarousels = async (req, res) => {
+    let { page } = req.params
 
     let response = {
-        message: 'Carousels obtenidos',
+        message: 'Imagen(es) obtenida(os)',
         error: false,
         data: {},
         status: HttpCodes.OK
     }
 
     try {
-        response.data = await Carousel.find()
+        let carouselList = await Carousel.find()
+        if (carouselList.length === 0) {
+            response.message = 'There is not images uploded'
+        } else {
+            switch (page) {
+                case 'home':
+                    let asCarousel = await Configs.findOne({ configName: 'asCarousel' })
+                    if (!asCarousel.status) {
+                        for (let carousel of carouselList) {
+                            if (carousel.selected) {
+                                response.data = carousel
+                            } else {
+                                response.message = 'There is not a image selected'
+                            }
+                        }
+                    } else {
+                        response.data = carouselList
+                    }
+                    break;
+                case 'home-config':
+                    response.data = carouselList
+                    break;
+
+                default:
+                    break;
+            }
+        }
+        response.data
     } catch (err) {
         console.log(err)
         response.message = 'Error al obtener de BD'
@@ -28,7 +58,6 @@ carouselCtrl.getCarousels = async (req, res) => {
         response.data = err
         response.status = HttpCodes.ServerError
     }
-
     res.status(response.status).json(response)
 }
 
@@ -56,8 +85,39 @@ carouselCtrl.getCarousel = async (req, res) => {
         response.data = err
         response.status = HttpCodes.ServerError
     }
-
     res.status(response.status).json(response)
+}
+
+carouselCtrl.selectMainImg = async (req, res) => {
+    let { userId } = req.params
+    let imgChanges = req.body
+
+    let response = {
+        message: 'Selección actualizada',
+        error: false,
+        data: [],
+        status: HttpCodes.OK
+    };
+    
+    try {
+        let userExist = await User.findById(userId)
+        if (userExist._id) {
+            for (let image of imgChanges) {
+                await Carousel.findByIdAndUpdate(image._id, image)
+                response.data.push(await Carousel.findById(image._id))
+            }
+        } else {
+            response.message = 'Unauthorized User'
+            response.error = true
+            response.status = HttpCodes.Unauthorized
+        }
+    } catch (err) {
+        response.message = 'Error del servidor'
+        response.error = true
+        response.data = err
+        response.status = HttpCodes.ServerError
+    }
+    res.json(response).status(response.status)
 }
 
 carouselCtrl.createCarousel = async (req, res) => {

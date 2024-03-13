@@ -16,7 +16,8 @@ const CarouselSchema = new Schema({
     description: {
         type: String,
         required: true
-    }
+    },
+    selected: Boolean
 },{
     timestamps: true,
     versionKey: false
