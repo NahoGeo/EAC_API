@@ -13,6 +13,7 @@ app.set('ip', process.env.IP);
 app.set('port', process.env.PORT || 3000);
 
 const allowedOrigins = [
+  'https://general-web-app-f37daf6e11b8.herokuapp.com',
   'http://localhost:4200',
   'http://192.168.1.19:4200',
   'http://192.168.1.5:4200',
