@@ -47,10 +47,10 @@ carouselCtrl.getCarousels = async (req, res) => {
                     break;
 
                 default:
+                    response.data
                     break;
             }
         }
-        response.data
     } catch (err) {
         console.log(err)
         response.message = 'Error al obtener de BD'

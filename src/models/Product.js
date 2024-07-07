@@ -1,6 +1,6 @@
 const { Schema, model } = require('mongoose')
 
-const ProductsSchema = new Schema({
+const ProductSchema = new Schema({
     imgUrl: {
         type: String,
         required: true
@@ -22,4 +22,4 @@ const ProductsSchema = new Schema({
     versionKey: false
 })
 
-module.exports = model('Product', ProductsSchema)
+module.exports = model('Product', ProductSchema)
