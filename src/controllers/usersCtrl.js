@@ -23,8 +23,16 @@ userCtrl.getUsers = async (req, res) => {
         let length = (await User.find()).length
         let users = []
 
-        console.log(users)
-        filter ? users = await User.find({ $or: filterList }, { 'password': 0 }).populate('role').limit(limit).skip(skip) : users = await User.find({}, { 'password': 0 }).populate('role').limit(limit).skip(skip)
+        filter?
+        users = await User
+        .find({ $or: filterList }, { 'password': 0 })
+        .populate('role')
+        .limit(limit)
+        .skip(skip):
+        users = await User.find({}, { 'password': 0 })
+        .populate('role')
+        .limit(limit)
+        .skip(skip)
         response.data = users
         response.length = length
     } catch (err) {

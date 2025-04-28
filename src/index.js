@@ -10,7 +10,7 @@ app.use(express.static('./multimedia/carousel'));
 app.use(express.static('./multimedia/products'));
 app.use(express.static('./eac'));
 app.set('ip', process.env.IP);
-app.set('port', process.env.PORT || 3000);
+app.set('port', process.env.PORT || 4000);
 
 const allowedOrigins = [
   'https://general-web-app-f37daf6e11b8.herokuapp.com',
@@ -46,6 +46,7 @@ let carousel = require('./routes/carouselRoutes');
 let clients = require('./routes/clientsRoutes');
 let customers = require('./routes/customersRoutes')
 let products = require('./routes/productsRoutes');
+let rating = require('./routes/ratingRoute')
 let quotations = require('./routes/quotationsRoutes');
 let users = require('./routes/usersRoutes');
 let sign = require('./routes/signRoutes');
@@ -55,6 +56,7 @@ app.use('/api/carousel', carousel);
 app.use('/api/clients', clients);
 app.use('/api/customers', customers);
 app.use('/api/products', products);
+app.use('/api/rating', rating);
 app.use('/api/quotations', quotations);
 app.use('/api/users', users);
 app.use('/api/sign', sign);
